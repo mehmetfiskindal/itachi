@@ -3,7 +3,7 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT_DIR="$ROOT_DIR/dist/saver"
-BUNDLE_DIR="$OUT_DIR/Itachi.saver"
+BUNDLE_DIR="$OUT_DIR/Live.saver"
 MACOS_DIR="$BUNDLE_DIR/Contents/MacOS"
 RES_MEDIA_DIR="$BUNDLE_DIR/Contents/Resources/media"
 ARCH="$(uname -m)"
@@ -32,8 +32,8 @@ xcrun swiftc \
   -framework CoreMedia \
   -framework QuartzCore \
   -framework AppKit \
-  "$ROOT_DIR/saver/ItachiSaverView.swift" \
-  -o "$MACOS_DIR/Itachi"
+  "$ROOT_DIR/saver/LiveSaverView.swift" \
+  -o "$MACOS_DIR/Live"
 
 codesign --force --sign - "$BUNDLE_DIR" >/dev/null 2>&1 || true
 
@@ -42,8 +42,8 @@ echo "Built: $BUNDLE_DIR"
 if [[ "${1:-}" == "--install" ]]; then
   INSTALL_DIR="$HOME/Library/Screen Savers"
   mkdir -p "$INSTALL_DIR"
-  rm -rf "$INSTALL_DIR/Itachi.saver"
-  cp -R "$BUNDLE_DIR" "$INSTALL_DIR/Itachi.saver"
-  echo "Installed to: $INSTALL_DIR/Itachi.saver"
-  echo "Open System Settings -> Screen Saver and select 'Itachi'."
+  rm -rf "$INSTALL_DIR/Live.saver"
+  cp -R "$BUNDLE_DIR" "$INSTALL_DIR/Live.saver"
+  echo "Installed to: $INSTALL_DIR/Live.saver"
+  echo "Open System Settings -> Screen Saver and select 'Live'."
 fi

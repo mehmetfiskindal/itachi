@@ -1,4 +1,4 @@
--- Itachi Screen Saver — exit on any key press or mouse activity after startup grace period
+-- Live Screen Saver — exit on any key press or mouse activity after startup grace period
 local mp = require("mp")
 
 local start_time = mp.get_time()
@@ -46,5 +46,5 @@ local exit_keys = {
 }
 
 for _, key in ipairs(exit_keys) do
-  mp.add_forced_key_binding(key, "itachi-saver-exit-" .. key, quit_saver)
+  mp.add_forced_key_binding(key, "live-saver-exit-" .. key, quit_saver)
 end

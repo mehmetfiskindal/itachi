@@ -2,11 +2,11 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DEFAULT_DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/itachi"
+DEFAULT_DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/live"
 
 resolve_data_dir() {
-  if [[ -n "${ITACHI_DATA_DIR:-}" && -d "$ITACHI_DATA_DIR" ]]; then
-    printf '%s\n' "$ITACHI_DATA_DIR"
+  if [[ -n "${LIVE_DATA_DIR:-}" && -d "$LIVE_DATA_DIR" ]]; then
+    printf '%s\n' "$LIVE_DATA_DIR"
   elif [[ -f "$SCRIPT_DIR/../assets/video.mp4" && -f "$SCRIPT_DIR/hud.lua" ]]; then
     printf '%s\n' "$SCRIPT_DIR"
   elif [[ -f "$DEFAULT_DATA_DIR/video.mp4" ]]; then
@@ -47,7 +47,7 @@ exec mpv \
   --panscan=1.0 \
   --hwdec=auto-safe \
   --cursor-autohide=1500 \
-  --title="Itachi — Mangekyou Sharingan" \
+  --title="Live" \
   --input-conf="$INPUT_CONF" \
   --script="$HUD_SCRIPT" \
   "$@" \

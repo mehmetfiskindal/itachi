@@ -7,29 +7,29 @@ source "$ROOT_DIR/scripts/lib/resolve-video.sh"
 VIDEO_SRC="$(resolve_video "$ROOT_DIR")"
 
 APP_INSTALL_DIR="$HOME/Applications"
-APP_INSTALL_PATH="$APP_INSTALL_DIR/ItachiWallpaper.app"
-SUPPORT_DIR="$HOME/Library/Application Support/Itachionmac"
+APP_INSTALL_PATH="$APP_INSTALL_DIR/LiveWallpaper.app"
+SUPPORT_DIR="$HOME/Library/Application Support/Live"
 STILL_PATH="$SUPPORT_DIR/wallpaper-still.png"
 LAUNCH_AGENTS_DIR="$HOME/Library/LaunchAgents"
-AGENT_LABEL="com.itachionmac.wallpaper"
+AGENT_LABEL="com.live.wallpaper"
 AGENT_PLIST="$LAUNCH_AGENTS_DIR/${AGENT_LABEL}.plist"
-SAVER_INSTALL_PATH="$HOME/Library/Screen Savers/Itachi.saver"
+SAVER_INSTALL_PATH="$HOME/Library/Screen Savers/Live.saver"
 USER_UID="$(id -u)"
 
-echo "==> Building ItachiWallpaper.app..."
+echo "==> Building LiveWallpaper.app..."
 bash "$ROOT_DIR/scripts/build-wallpaper.sh"
 
-echo "==> Building and installing Itachi.saver..."
+echo "==> Building and installing Live.saver..."
 bash "$ROOT_DIR/scripts/build-saver.sh" --install
 
-echo "==> Stopping existing ItachiWallpaper instances..."
+echo "==> Stopping existing LiveWallpaper instances..."
 launchctl bootout "gui/${USER_UID}/${AGENT_LABEL}" >/dev/null 2>&1 || true
-pkill -x ItachiWallpaper >/dev/null 2>&1 || true
+pkill -x LiveWallpaper >/dev/null 2>&1 || true
 
-echo "==> Installing ItachiWallpaper.app to $APP_INSTALL_PATH..."
+echo "==> Installing LiveWallpaper.app to $APP_INSTALL_PATH..."
 mkdir -p "$APP_INSTALL_DIR"
 rm -rf "$APP_INSTALL_PATH"
-cp -R "$ROOT_DIR/dist/wallpaper/ItachiWallpaper.app" "$APP_INSTALL_PATH"
+cp -R "$ROOT_DIR/dist/wallpaper/LiveWallpaper.app" "$APP_INSTALL_PATH"
 
 echo "==> Extracting and setting static fallback wallpaper..."
 mkdir -p "$SUPPORT_DIR"
@@ -46,7 +46,7 @@ cat > "$AGENT_PLIST" <<EOF
   <string>${AGENT_LABEL}</string>
   <key>ProgramArguments</key>
   <array>
-    <string>${APP_INSTALL_PATH}/Contents/MacOS/ItachiWallpaper</string>
+    <string>${APP_INSTALL_PATH}/Contents/MacOS/LiveWallpaper</string>
   </array>
   <key>RunAtLoad</key>
   <true/>
@@ -61,9 +61,9 @@ EOF
 launchctl bootstrap "gui/${USER_UID}" "$AGENT_PLIST"
 launchctl kickstart -k "gui/${USER_UID}/${AGENT_LABEL}"
 
-echo "==> Selecting Itachi as the active screen saver..."
+echo "==> Selecting Live as the active screen saver..."
 defaults -currentHost write com.apple.screensaver moduleDict -dict \
-  moduleName -string "Itachi" \
+  moduleName -string "Live" \
   path -string "$SAVER_INSTALL_PATH" \
   type -int 0
 defaults -currentHost write com.apple.screensaver cleanExit -bool YES

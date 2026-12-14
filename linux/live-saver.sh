@@ -2,11 +2,11 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DEFAULT_DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/itachi"
+DEFAULT_DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/live"
 
 resolve_data_dir() {
-  if [[ -n "${ITACHI_DATA_DIR:-}" && -d "$ITACHI_DATA_DIR" ]]; then
-    printf '%s\n' "$ITACHI_DATA_DIR"
+  if [[ -n "${LIVE_DATA_DIR:-}" && -d "$LIVE_DATA_DIR" ]]; then
+    printf '%s\n' "$LIVE_DATA_DIR"
   elif [[ -f "$SCRIPT_DIR/../assets/video.mp4" && -f "$SCRIPT_DIR/saver.lua" ]]; then
     printf '%s\n' "$SCRIPT_DIR"
   else
@@ -60,7 +60,7 @@ MPV_ARGS=(
   --hwdec=auto-safe
   --cursor-autohide=always
   --no-input-default-bindings
-  --title="Itachi Screen Saver"
+  --title="Live Screen Saver"
 )
 
 if [[ -n "$WINDOW_ID" ]]; then

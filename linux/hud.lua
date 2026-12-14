@@ -1,4 +1,4 @@
--- Itachi HUD overlay for mpv (matches src/index.tsx & src/styles.css)
+-- Live HUD overlay for mpv (matches src/index.tsx & src/styles.css)
 local mp = require("mp")
 
 local overlay = mp.create_osd_overlay("ass-events")
@@ -15,7 +15,7 @@ local function render()
 
   -- ASS uses BGR hex colors:
   -- #ef4444 -> 4444EF, #f8fafc -> FCFAF8, #080608 -> 080608, #dc2626 -> 2626DC
-  local eyebrow = "{\\an1\\pos(48,608)\\fnInter\\fs14\\fsp2\\b1\\1c&H4444EF&\\bord0\\shad0}UCHIHA ITACHI · MANGEKYOU SHARINGAN"
+  local eyebrow = "{\\an1\\pos(48,608)\\fnInter\\fs14\\fsp2\\b1\\1c&H4444EF&\\bord0\\shad0}LIVE WALLPAPER"
   local time_line = "{\\an1\\pos(48,668)\\fnInter\\fs56\\fsp2\\b0\\1c&HFCFAF8&\\bord0\\shad0}" .. clock
   local hint = "{\\an1\\pos(48,690)\\fnInter\\fs14\\fsp0\\b0\\1c&HFCFAF8&\\1a&H59&\\bord0\\shad0}ESC çıkış · M ses · SPACE duraklat · F tam ekran · tıkla HUD gizle"
 

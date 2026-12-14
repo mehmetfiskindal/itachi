@@ -2,14 +2,14 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DEFAULT_DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/itachi"
+DEFAULT_DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/live"
 RUNTIME_DIR="${XDG_RUNTIME_DIR:-/tmp}"
-IPC_SOCK="$RUNTIME_DIR/itachi-wallpaper.sock"
-PID_FILE="$RUNTIME_DIR/itachi-wallpaper.pids"
+IPC_SOCK="$RUNTIME_DIR/live-wallpaper.sock"
+PID_FILE="$RUNTIME_DIR/live-wallpaper.pids"
 
 resolve_video_path() {
-  if [[ -n "${ITACHI_DATA_DIR:-}" && -f "$ITACHI_DATA_DIR/video.mp4" ]]; then
-    printf '%s\n' "$ITACHI_DATA_DIR/video.mp4"
+  if [[ -n "${LIVE_DATA_DIR:-}" && -f "$LIVE_DATA_DIR/video.mp4" ]]; then
+    printf '%s\n' "$LIVE_DATA_DIR/video.mp4"
   elif [[ -f "$SCRIPT_DIR/../assets/video.mp4" ]]; then
     printf '%s\n' "$SCRIPT_DIR/../assets/video.mp4"
   elif [[ -f "$DEFAULT_DATA_DIR/video.mp4" ]]; then
@@ -22,7 +22,7 @@ resolve_video_path() {
 send_ipc() {
   local payload="$1"
   if [[ ! -S "$IPC_SOCK" ]]; then
-    echo "Itachi live wallpaper is not running (no IPC socket at $IPC_SOCK)." >&2
+    echo "Live wallpaper is not running (no IPC socket at $IPC_SOCK)." >&2
     return 1
   fi
   if command -v socat >/dev/null 2>&1; then
@@ -63,10 +63,10 @@ status_wallpaper() {
     done < "$PID_FILE"
   fi
   if [[ $running -gt 0 ]]; then
-    echo "Itachi live wallpaper is running ($running process(es), socket: $IPC_SOCK)."
+    echo "Live wallpaper is running ($running process(es), socket: $IPC_SOCK)."
     return 0
   fi
-  echo "Itachi live wallpaper is not running."
+  echo "Live wallpaper is not running."
   return 1
 }
 
@@ -162,7 +162,7 @@ start_wallpaper() {
       fi
       echo "Ubuntu GNOME Wayland detected."
       echo "GNOME's Mutter compositor does not support wlr-layer-shell for raw mpv desktop layers."
-      echo "Your GNOME static wallpaper & lock screen image remain active, and 'itachi-app' / 'itachi-saver' work natively on Wayland."
+      echo "Your GNOME static wallpaper & lock screen image remain active, and 'live-app' / 'live-saver' work natively on Wayland."
       echo ""
       echo "For live video wallpaper on Ubuntu GNOME, choose one of:"
       echo "  1) Switch login session to 'Ubuntu on Xorg' (native xwinwrap + mpv live wallpaper)."
@@ -191,7 +191,7 @@ case "$CMD" in
     ;;
   stop)
     stop_wallpaper
-    echo "Stopped Itachi live wallpaper."
+    echo "Stopped Live wallpaper."
     ;;
   play)
     send_ipc '{"command":["set_property","pause",false]}'

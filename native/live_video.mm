@@ -5,14 +5,14 @@
 
 #include "host/system.h"
 
-@interface ItachiVideoView : NSView
+@interface LiveVideoView : NSView
 @property (nonatomic, strong) AVQueuePlayer *player;
 @property (nonatomic, strong) AVPlayerLooper *looper;
 @property (nonatomic, strong) AVPlayerLayer *playerLayer;
 @property (nonatomic, strong) id keyMonitor;
 @end
 
-@implementation ItachiVideoView
+@implementation LiveVideoView
 
 - (instancetype)initWithFrame:(NSRect)frameRect videoURL:(NSURL *)videoURL {
   self = [super initWithFrame:frameRect];
@@ -49,10 +49,10 @@
 }
 
 - (void)installKeyMonitor {
-  __weak ItachiVideoView *weakSelf = self;
+  __weak LiveVideoView *weakSelf = self;
   self.keyMonitor = [NSEvent addLocalMonitorForEventsMatchingMask:NSEventMaskKeyDown
                                                           handler:^NSEvent *(NSEvent *event) {
-    __strong ItachiVideoView *strongSelf = weakSelf;
+    __strong LiveVideoView *strongSelf = weakSelf;
     if (!strongSelf) return event;
 
     NSString *chars = [event.charactersIgnoringModifiers lowercaseString];
@@ -114,31 +114,31 @@ NSURL *findBundledVideoURL() {
   return nil;
 }
 
-void attachItachiVideoView(int attemptsRemaining) {
+void attachLiveVideoView(int attemptsRemaining) {
   NSWindow *window = NSApp.windows.firstObject;
   NSView *contentView = window.contentView;
   if (!window || !contentView) {
     if (attemptsRemaining > 0) {
       dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(50 * NSEC_PER_MSEC)),
                      dispatch_get_main_queue(), ^{
-        attachItachiVideoView(attemptsRemaining - 1);
+        attachLiveVideoView(attemptsRemaining - 1);
       });
     }
     return;
   }
 
   for (NSView *subview in contentView.subviews) {
-    if ([subview isKindOfClass:[ItachiVideoView class]]) return;
+    if ([subview isKindOfClass:[LiveVideoView class]]) return;
   }
 
   NSURL *videoURL = findBundledVideoURL();
   if (!videoURL) {
-    NSLog(@"[itachionmac] No .mp4/.mov/.m4v asset found in Resources/media");
+    NSLog(@"[live] No .mp4/.mov/.m4v asset found in Resources/media");
     return;
   }
 
   window.backgroundColor = [NSColor blackColor];
-  ItachiVideoView *videoView = [[ItachiVideoView alloc] initWithFrame:contentView.bounds
+  LiveVideoView *videoView = [[LiveVideoView alloc] initWithFrame:contentView.bounds
                                                              videoURL:videoURL];
   NSView *firstSubview = contentView.subviews.firstObject;
   if (firstSubview) {
@@ -151,18 +151,18 @@ void attachItachiVideoView(int attemptsRemaining) {
 
 void onSystemStart(const char *) {
   dispatch_async(dispatch_get_main_queue(), ^{
-    attachItachiVideoView(40);
+    attachLiveVideoView(40);
   });
 }
 
-struct ItachiVideoShellRegistrar {
-  ItachiVideoShellRegistrar() {
+struct LiveVideoShellRegistrar {
+  LiveVideoShellRegistrar() {
     gea::host::system::Shell shell = gea::host::system::shell();
     shell.start = &onSystemStart;
     gea::host::system::install(shell);
   }
 };
 
-static ItachiVideoShellRegistrar gItachiVideoShellRegistrar;
+static LiveVideoShellRegistrar gLiveVideoShellRegistrar;
 
 }  // namespace

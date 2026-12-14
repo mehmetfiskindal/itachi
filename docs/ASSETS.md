@@ -21,23 +21,23 @@ npm run install:system:linux    # Ubuntu / GNOME
 
 `assets/video.mp4` git tarafından yok sayılır; `git status` içinde görünmez.
 
-## Videoyu repo dışından vermek (`ITACHI_VIDEO`)
+## Videoyu repo dışından vermek (`LIVE_VIDEO`)
 
 Dosyayı `assets/` içine kopyalamak istemiyorsan yolunu ortam değişkeniyle ver:
 
 ```sh
-ITACHI_VIDEO=~/Movies/arkaplan.mov npm run install:system
-ITACHI_VIDEO=~/Videos/arkaplan.mp4 npm run install:system:linux
-ITACHI_VIDEO=~/Movies/arkaplan.m4v npm run build:saver
+LIVE_VIDEO=~/Movies/arkaplan.mov npm run install:system
+LIVE_VIDEO=~/Videos/arkaplan.mp4 npm run install:system:linux
+LIVE_VIDEO=~/Movies/arkaplan.m4v npm run build:saver
 ```
 
 Öncelik sırası (`scripts/lib/resolve-video.sh`):
 
-1. `ITACHI_VIDEO` (`.mp4`, `.mov`, `.m4v`)
+1. `LIVE_VIDEO` (`.mp4`, `.mov`, `.m4v`)
 2. `assets/video.mp4`
 3. İkisi de yoksa script, sistemde bir şey değiştirmeden açıklayıcı bir hatayla durur.
 
-`ITACHI_VIDEO` şu komutlarda geçerlidir:
+`LIVE_VIDEO` şu komutlarda geçerlidir:
 
 | Komut | Platform |
 |---|---|
@@ -46,12 +46,12 @@ ITACHI_VIDEO=~/Movies/arkaplan.m4v npm run build:saver
 | `npm run install:system` | macOS |
 | `npm run install:system:linux` | Linux |
 
-Şu komutlar videoyu **doğrudan `assets/` içinden** okur, `ITACHI_VIDEO`'yu tanımaz:
+Şu komutlar videoyu **doğrudan `assets/` içinden** okur, `LIVE_VIDEO`'yu tanımaz:
 
 - `npm run build:macos` / `run:macos` (GeaStack HUD uygulaması `assets/` klasörünü
   olduğu gibi paketler; `video.mp4`, yoksa ilk `.mp4/.mov/.m4v` dosyası kullanılır)
 - `npm run run:linux`, `run:saver:linux`, `run:wallpaper:linux` (repodan çalıştırma;
-  `assets/video.mp4` adı gerekir — ya da `ITACHI_DATA_DIR` ile kurulu veri klasörünü göster)
+  `assets/video.mp4` adı gerekir — ya da `LIVE_DATA_DIR` ile kurulu veri klasörünü göster)
 
 Bu yüzden en sorunsuz yol: videoyu **`assets/video.mp4`** olarak koymak.
 
@@ -63,7 +63,7 @@ yazılır ve sabit (yedek) duvar kağıdı karesi yeni videodan tekrar çıkarı
 ```sh
 cp yeni-video.mp4 assets/video.mp4
 npm run install:system          # macOS: .app, .saver ve sabit duvar kağıdı yenilenir
-npm run install:system:linux    # Linux: ~/.local/share/itachi/video.mp4 yenilenir
+npm run install:system:linux    # Linux: ~/.local/share/live/video.mp4 yenilenir
 ```
 
 Sadece ekran koruyucuyu yenilemek için: `npm run install:saver`.

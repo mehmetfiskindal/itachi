@@ -1,11 +1,11 @@
-# Itachi Screen Saver & Live Wallpaper
+# Live — Screen Saver & Wallpaper
 
-Uchiha Itachi — Mangekyou Sharingan animated screen saver, HUD app, and live wallpaper for **macOS** and **Ubuntu Linux (GNOME Wayland & Xorg)**.
+Animated video screen saver, HUD app, and live wallpaper for **macOS** and **Ubuntu Linux (GNOME Wayland & Xorg)**.
 
 ## Video (gerekli)
 
 Repo lisans nedeniyle video içermez. Kendi videonu `assets/video.mp4` olarak koy
-veya `ITACHI_VIDEO=/yol/video.mp4` ile ver. Ayrıntılar: [docs/ASSETS.md](docs/ASSETS.md).
+veya `LIVE_VIDEO=/yol/video.mp4` ile ver. Ayrıntılar: [docs/ASSETS.md](docs/ASSETS.md).
 
 ## macOS
 
@@ -51,26 +51,26 @@ npm run install:system:linux
 ```
 
 This installs:
-- `~/.local/bin/itachi-app`, `itachi-saver`, `itachi-wallpaper`
-- `~/.local/share/itachi/` (`video.mp4`, `hud.lua`, `saver.lua`, `input.conf`, `wallpaper-still.png`)
+- `~/.local/bin/live-app`, `live-saver`, `live-wallpaper`
+- `~/.local/share/live/` (`video.mp4`, `hud.lua`, `saver.lua`, `input.conf`, `wallpaper-still.png`)
 - GNOME desktop & lock-screen static fallback wallpaper via `gsettings`
-- `~/.local/share/applications/itachi-screen-saver.desktop` (Ubuntu app launcher)
-- `~/.config/systemd/user/itachi-wallpaper.service` (auto-start on graphical login)
+- `~/.local/share/applications/live-screen-saver.desktop` (Ubuntu app launcher)
+- `~/.config/systemd/user/live-wallpaper.service` (auto-start on graphical login)
 
 ### Live Wallpaper Controls (IPC)
 
 ```sh
-itachi-wallpaper toggle-pause
-itachi-wallpaper toggle-mute
-itachi-wallpaper status
-itachi-wallpaper stop
+live-wallpaper toggle-pause
+live-wallpaper toggle-mute
+live-wallpaper status
+live-wallpaper stop
 ```
 
 ### GNOME Wayland vs. Ubuntu on Xorg Note
 
-- **`itachi-app`** (HUD app) and **`itachi-saver`** (screen saver) work natively on both **GNOME Wayland** and **Ubuntu on Xorg**.
+- **`live-app`** (HUD app) and **`live-saver`** (screen saver) work natively on both **GNOME Wayland** and **Ubuntu on Xorg**.
 - **Static wallpaper & lock screen** are applied automatically on GNOME via `gsettings`.
-- **Live video wallpaper:** GNOME's Wayland compositor (Mutter) does not implement `wlr-layer-shell`. On **Ubuntu on Xorg**, `itachi-wallpaper` runs live video natively behind desktop icons. On **GNOME Wayland**, it automatically uses **Hidamari** if installed, or keeps the static GNOME wallpaper active with instructions for **Ubuntu on Xorg** / **Hidamari** / **Hanabi**.
+- **Live video wallpaper:** GNOME's Wayland compositor (Mutter) does not implement `wlr-layer-shell`. On **Ubuntu on Xorg**, `live-wallpaper` runs live video natively behind desktop icons. On **GNOME Wayland**, it automatically uses **Hidamari** if installed, or keeps the static GNOME wallpaper active with instructions for **Ubuntu on Xorg** / **Hidamari** / **Hanabi**.
 
 ### Uninstall (Linux)
 

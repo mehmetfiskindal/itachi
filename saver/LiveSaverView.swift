@@ -3,8 +3,8 @@ import AVFoundation
 import QuartzCore
 import ScreenSaver
 
-@objc(ItachiSaverView)
-public final class ItachiSaverView: ScreenSaverView {
+@objc(LiveSaverView)
+public final class LiveSaverView: ScreenSaverView {
     private var player: AVQueuePlayer?
     private var looper: AVPlayerLooper?
     private var playerLayer: AVPlayerLayer?

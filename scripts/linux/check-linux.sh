@@ -4,9 +4,9 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
 SCRIPTS=(
-  "$ROOT_DIR/linux/itachi-app.sh"
-  "$ROOT_DIR/linux/itachi-saver.sh"
-  "$ROOT_DIR/linux/itachi-wallpaper.sh"
+  "$ROOT_DIR/linux/live-app.sh"
+  "$ROOT_DIR/linux/live-saver.sh"
+  "$ROOT_DIR/linux/live-wallpaper.sh"
   "$ROOT_DIR/scripts/linux/set-still-wallpaper.sh"
   "$ROOT_DIR/scripts/linux/install-system.sh"
   "$ROOT_DIR/scripts/linux/uninstall-system.sh"

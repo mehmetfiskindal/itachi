@@ -5,13 +5,13 @@
   <key>CFBundleDevelopmentRegion</key>
   <string>en</string>
   <key>CFBundleExecutable</key>
-  <string>Itachi</string>
+  <string>Live</string>
   <key>CFBundleIdentifier</key>
-  <string>com.itachionmac.screensaver</string>
+  <string>com.live.screensaver</string>
   <key>CFBundleInfoDictionaryVersion</key>
   <string>6.0</string>
   <key>CFBundleName</key>
-  <string>Itachi</string>
+  <string>Live</string>
   <key>CFBundlePackageType</key>
   <string>BNDL</string>
   <key>CFBundleShortVersionString</key>
@@ -19,6 +19,6 @@
   <key>CFBundleVersion</key>
   <string>1</string>
   <key>NSPrincipalClass</key>
-  <string>ItachiSaverView</string>
+  <string>LiveSaverView</string>
 </dict>
 </plist>

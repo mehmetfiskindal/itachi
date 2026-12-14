@@ -5,13 +5,13 @@
   <key>CFBundleDevelopmentRegion</key>
   <string>en</string>
   <key>CFBundleExecutable</key>
-  <string>ItachiWallpaper</string>
+  <string>LiveWallpaper</string>
   <key>CFBundleIdentifier</key>
-  <string>com.itachionmac.wallpaper</string>
+  <string>com.live.wallpaper</string>
   <key>CFBundleInfoDictionaryVersion</key>
   <string>6.0</string>
   <key>CFBundleName</key>
-  <string>Itachi Wallpaper</string>
+  <string>Live Wallpaper</string>
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleShortVersionString</key>

@@ -89,7 +89,7 @@ final class WallpaperController: NSObject, NSApplicationDelegate {
 
     private func setupPlayer() {
         guard let url = findVideoURL() else {
-            NSLog("[ItachiWallpaper] No video asset found in Resources/media")
+            NSLog("[LiveWallpaper] No video asset found in Resources/media")
             return
         }
         let asset = AVURLAsset(url: url)
@@ -108,10 +108,10 @@ final class WallpaperController: NSObject, NSApplicationDelegate {
     private func setupStatusBar() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         item.button?.title = "◉"
-        item.button?.toolTip = "Itachi Live Wallpaper"
+        item.button?.toolTip = "Live Wallpaper"
 
         let menu = NSMenu()
-        let titleItem = NSMenuItem(title: "Itachi Live Wallpaper", action: nil, keyEquivalent: "")
+        let titleItem = NSMenuItem(title: "Live Wallpaper", action: nil, keyEquivalent: "")
         titleItem.isEnabled = false
         menu.addItem(titleItem)
         menu.addItem(.separator())
@@ -207,7 +207,7 @@ final class WallpaperController: NSObject, NSApplicationDelegate {
 }
 
 @main
-struct ItachiWallpaperMain {
+struct LiveWallpaperMain {
     static func main() {
         let app = NSApplication.shared
         app.setActivationPolicy(.accessory)

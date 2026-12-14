@@ -37,7 +37,7 @@ export class App extends ReactiveComponent {
       <div class="stage" click={this.toggleHud}>
         {this.hudVisible ? (
           <div class="hud">
-            <span class="eyebrow">UCHIHA ITACHI · MANGEKYOU SHARINGAN</span>
+            <span class="eyebrow">LIVE WALLPAPER</span>
             <span class="clock">{this.clock}</span>
             <span class="hint">ESC çıkış · M ses · SPACE duraklat · F tam ekran · tıkla HUD gizle</span>
           </div>

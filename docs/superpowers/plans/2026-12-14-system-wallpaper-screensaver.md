@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Persist `ItachiWallpaper.app` across logins, set a static video-frame fallback wallpaper for lock screen/boot, install and activate `Itachi.saver` as the macOS screen saver, and provide one-command `install:system` and `uninstall:system` scripts.
+**Goal:** Persist `LiveWallpaper.app` across logins, set a static video-frame fallback wallpaper for lock screen/boot, install and activate `Live.saver` as the macOS screen saver, and provide one-command `install:system` and `uninstall:system` scripts.
 
-**Architecture:** Build on the existing Swift targets (`wallpaper/ItachiWallpaperApp.swift` and `saver/ItachiSaverView.swift`). Add a small Swift utility using built-in `AVFoundation`/`AppKit` to extract a frame from `assets/video.mp4` and apply it via `NSWorkspace`, plus two bash orchestration scripts (`install-system.sh` and `uninstall-system.sh`) wired into `package.json`.
+**Architecture:** Build on the existing Swift targets (`wallpaper/LiveWallpaperApp.swift` and `saver/LiveSaverView.swift`). Add a small Swift utility using built-in `AVFoundation`/`AppKit` to extract a frame from `assets/video.mp4` and apply it via `NSWorkspace`, plus two bash orchestration scripts (`install-system.sh` and `uninstall-system.sh`) wired into `package.json`.
 
 **Tech Stack:** Bash, Swift (`AVFoundation`, `AppKit`), macOS `launchctl` (`LaunchAgents`), `defaults` (`com.apple.screensaver`).
 
@@ -14,7 +14,7 @@
 
 - Must not require `sudo` or SIP changes.
 - Must not depend on third-party tools like `ffmpeg` (use built-in macOS `swift` / `AVFoundation` / `AppKit`).
-- Must keep `ItachiWallpaper.app` in `~/Applications/ItachiWallpaper.app` and `Itachi.saver` in `~/Library/Screen Savers/Itachi.saver`.
+- Must keep `LiveWallpaper.app` in `~/Applications/LiveWallpaper.app` and `Live.saver` in `~/Library/Screen Savers/Live.saver`.
 - Must be cleanly reversible via `npm run uninstall:system`.
 - If macOS 27's `WallpaperAgent` requires a one-click confirmation in System Settings for third-party `.saver` bundles, verify actual state and report clearly.
 
@@ -24,7 +24,7 @@
 - Re-running `install:system` when the LaunchAgent is already loaded -> cleanly `bootout`s old agent before `bootstrap`ping so it is idempotent.
 - Multi-monitor setups -> `set-still-wallpaper.swift` iterates all `NSScreen.screens`, not only `NSScreen.main`.
 - Running `uninstall:system` when nothing is installed -> exits 0 cleanly without failing on missing files or unloaded agents.
-- `ItachiWallpaper` already running manually from `dist/wallpaper/` -> `install-system.sh` kills the old instance before starting the `~/Applications/` LaunchAgent copy so two instances don't stack.
+- `LiveWallpaper` already running manually from `dist/wallpaper/` -> `install-system.sh` kills the old instance before starting the `~/Applications/` LaunchAgent copy so two instances don't stack.
 
 ---
 
@@ -59,30 +59,30 @@
 - Produces:
   - `npm run install:system` (`bash scripts/install-system.sh`)
   - `npm run uninstall:system` (`bash scripts/uninstall-system.sh`)
-  - `~/Applications/ItachiWallpaper.app`
-  - `~/Library/LaunchAgents/com.itachionmac.wallpaper.plist`
-  - `~/Library/Application Support/Itachionmac/wallpaper-still.png`
-  - `~/Library/Screen Savers/Itachi.saver`
+  - `~/Applications/LiveWallpaper.app`
+  - `~/Library/LaunchAgents/com.live.wallpaper.plist`
+  - `~/Library/Application Support/Live/wallpaper-still.png`
+  - `~/Library/Screen Savers/Live.saver`
 
 - [ ] **Step 1: Create `scripts/install-system.sh`**
   Implement `set -euo pipefail` script that:
   1. Verifies `assets/video.mp4` exists.
   2. Builds wallpaper (`bash "$ROOT_DIR/scripts/build-wallpaper.sh"`) and installs saver (`bash "$ROOT_DIR/scripts/build-saver.sh" --install`).
-  3. Stops any running `ItachiWallpaper` and unloads `gui/$(id -u)/com.itachionmac.wallpaper` if present (`launchctl bootout ... || true`).
-  4. Copies `dist/wallpaper/ItachiWallpaper.app` to `~/Applications/ItachiWallpaper.app`.
-  5. Runs `swift "$ROOT_DIR/scripts/set-still-wallpaper.swift" "$ROOT_DIR/assets/video.mp4" "$HOME/Library/Application Support/Itachionmac/wallpaper-still.png"`.
-  6. Writes `~/Library/LaunchAgents/com.itachionmac.wallpaper.plist` with `Label` = `com.itachionmac.wallpaper`, `ProgramArguments` = `["$HOME/Applications/ItachiWallpaper.app/Contents/MacOS/ItachiWallpaper"]`, `RunAtLoad` = `true`, `KeepAlive` = `true`, `ProcessType` = `Interactive`.
-  7. Bootstraps and kickstarts the agent via `launchctl bootstrap "gui/$(id -u)" "$PLIST_PATH"` and `launchctl kickstart -k "gui/$(id -u)/com.itachionmac.wallpaper"`.
+  3. Stops any running `LiveWallpaper` and unloads `gui/$(id -u)/com.live.wallpaper` if present (`launchctl bootout ... || true`).
+  4. Copies `dist/wallpaper/LiveWallpaper.app` to `~/Applications/LiveWallpaper.app`.
+  5. Runs `swift "$ROOT_DIR/scripts/set-still-wallpaper.swift" "$ROOT_DIR/assets/video.mp4" "$HOME/Library/Application Support/Live/wallpaper-still.png"`.
+  6. Writes `~/Library/LaunchAgents/com.live.wallpaper.plist` with `Label` = `com.live.wallpaper`, `ProgramArguments` = `["$HOME/Applications/LiveWallpaper.app/Contents/MacOS/LiveWallpaper"]`, `RunAtLoad` = `true`, `KeepAlive` = `true`, `ProcessType` = `Interactive`.
+  7. Bootstraps and kickstarts the agent via `launchctl bootstrap "gui/$(id -u)" "$PLIST_PATH"` and `launchctl kickstart -k "gui/$(id -u)/com.live.wallpaper"`.
   8. Configures `com.apple.screensaver`:
-     `defaults -currentHost write com.apple.screensaver moduleDict -dict moduleName "Itachi" path "$HOME/Library/Screen Savers/Itachi.saver" type -int 0`
+     `defaults -currentHost write com.apple.screensaver moduleDict -dict moduleName "Live" path "$HOME/Library/Screen Savers/Live.saver" type -int 0`
      `defaults -currentHost write com.apple.screensaver cleanExit -bool YES`
      and restarts `cfprefsd` (`killall cfprefsd || true`).
   9. Prints a clear summary of installed paths and status.
 - [ ] **Step 2: Create `scripts/uninstall-system.sh`**
   Implement `set -euo pipefail` script that idempotently:
-  1. Unloads `gui/$(id -u)/com.itachionmac.wallpaper` (`launchctl bootout ... || true`).
-  2. Kills `ItachiWallpaper` (`pkill -x ItachiWallpaper || true`).
-  3. Removes `~/Library/LaunchAgents/com.itachionmac.wallpaper.plist`, `~/Applications/ItachiWallpaper.app`, `~/Library/Screen Savers/Itachi.saver`, and `~/Library/Application Support/Itachionmac`.
+  1. Unloads `gui/$(id -u)/com.live.wallpaper` (`launchctl bootout ... || true`).
+  2. Kills `LiveWallpaper` (`pkill -x LiveWallpaper || true`).
+  3. Removes `~/Library/LaunchAgents/com.live.wallpaper.plist`, `~/Applications/LiveWallpaper.app`, `~/Library/Screen Savers/Live.saver`, and `~/Library/Application Support/Live`.
   4. Removes custom `moduleDict` from `com.apple.screensaver` (`defaults -currentHost delete com.apple.screensaver moduleDict || true`) and reloads `cfprefsd`.
 - [ ] **Step 3: Wire npm scripts in `package.json`**
   Add `"install:system": "bash scripts/install-system.sh"` and `"uninstall:system": "bash scripts/uninstall-system.sh"` to `scripts` in `package.json`.
@@ -100,12 +100,12 @@
 - None (verification & activation on host macOS)
 
 - [ ] **Step 1: Run `npm run install:system`**
-  Expected: Builds both bundles, installs `ItachiWallpaper.app` and `Itachi.saver`, sets static fallback frame, loads LaunchAgent, and sets `com.apple.screensaver`.
+  Expected: Builds both bundles, installs `LiveWallpaper.app` and `Live.saver`, sets static fallback frame, loads LaunchAgent, and sets `com.apple.screensaver`.
 - [ ] **Step 2: Verify live state**
   Check:
-  - `pgrep -fl ItachiWallpaper` shows `~/Applications/ItachiWallpaper.app/Contents/MacOS/ItachiWallpaper` running.
-  - `launchctl print "gui/$(id -u)/com.itachionmac.wallpaper"` shows loaded & running.
-  - `ls -la "$HOME/Library/Application Support/Itachionmac/wallpaper-still.png"` exists and is non-empty.
-  - `ls -la "$HOME/Library/Screen Savers/Itachi.saver"` exists.
-  - `defaults -currentHost read com.apple.screensaver moduleDict` shows `Itachi`.
-  - Check whether macOS 27's `WallpaperAgent` picks up `Itachi.saver` automatically or requires opening System Settings -> Screen Saver for one-click selection, and report exact verified status.
+  - `pgrep -fl LiveWallpaper` shows `~/Applications/LiveWallpaper.app/Contents/MacOS/LiveWallpaper` running.
+  - `launchctl print "gui/$(id -u)/com.live.wallpaper"` shows loaded & running.
+  - `ls -la "$HOME/Library/Application Support/Live/wallpaper-still.png"` exists and is non-empty.
+  - `ls -la "$HOME/Library/Screen Savers/Live.saver"` exists.
+  - `defaults -currentHost read com.apple.screensaver moduleDict` shows `Live`.
+  - Check whether macOS 27's `WallpaperAgent` picks up `Live.saver` automatically or requires opening System Settings -> Screen Saver for one-click selection, and report exact verified status.
