@@ -2,3 +2,10 @@ node_modules/
 dist/
 .gea/build/
 .env
+
+# Lisanslı / kişiye özel medya — repoya girmez (bkz. docs/ASSETS.md)
+assets/*.mp4
+assets/*.mov
+assets/*.m4v
+assets/*.webm
+assets/*.mkv

@@ -13,12 +13,11 @@ mkdir -p "$MACOS_DIR" "$RES_MEDIA_DIR"
 
 cp "$ROOT_DIR/saver/Info.plist" "$BUNDLE_DIR/Contents/Info.plist"
 
-VIDEO_SRC="$ROOT_DIR/assets/video.mp4"
-if [[ ! -f "$VIDEO_SRC" ]]; then
-  echo "Error: $VIDEO_SRC not found" >&2
-  exit 1
-fi
-cp "$VIDEO_SRC" "$RES_MEDIA_DIR/video.mp4"
+# shellcheck source=lib/resolve-video.sh
+source "$ROOT_DIR/scripts/lib/resolve-video.sh"
+VIDEO_SRC="$(resolve_video "$ROOT_DIR")"
+VIDEO_EXT="$(printf '%s' "${VIDEO_SRC##*.}" | tr '[:upper:]' '[:lower:]')"
+cp "$VIDEO_SRC" "$RES_MEDIA_DIR/video.$VIDEO_EXT"
 
 SDK_PATH="$(xcrun --sdk macosx --show-sdk-path)"
 xcrun swiftc \

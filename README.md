@@ -2,6 +2,11 @@
 
 Uchiha Itachi — Mangekyou Sharingan animated screen saver, HUD app, and live wallpaper for **macOS** and **Ubuntu Linux (GNOME Wayland & Xorg)**.
 
+## Video (gerekli)
+
+Repo lisans nedeniyle video içermez. Kendi videonu `assets/video.mp4` olarak koy
+veya `ITACHI_VIDEO=/yol/video.mp4` ile ver. Ayrıntılar: [docs/ASSETS.md](docs/ASSETS.md).
+
 ## macOS
 
 ```sh

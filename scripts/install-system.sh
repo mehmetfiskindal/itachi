@@ -2,12 +2,9 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-VIDEO_SRC="$ROOT_DIR/assets/video.mp4"
-
-if [[ ! -f "$VIDEO_SRC" ]]; then
-  echo "Error: $VIDEO_SRC not found" >&2
-  exit 1
-fi
+# shellcheck source=lib/resolve-video.sh
+source "$ROOT_DIR/scripts/lib/resolve-video.sh"
+VIDEO_SRC="$(resolve_video "$ROOT_DIR")"
 
 APP_INSTALL_DIR="$HOME/Applications"
 APP_INSTALL_PATH="$APP_INSTALL_DIR/ItachiWallpaper.app"
