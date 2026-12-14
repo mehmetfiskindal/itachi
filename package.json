@@ -10,7 +10,9 @@
     "build:saver": "bash scripts/build-saver.sh",
     "install:saver": "bash scripts/build-saver.sh --install",
     "build:wallpaper": "bash scripts/build-wallpaper.sh",
-    "run:wallpaper": "bash scripts/build-wallpaper.sh --run"
+    "run:wallpaper": "bash scripts/build-wallpaper.sh --run",
+    "install:system": "bash scripts/install-system.sh",
+    "uninstall:system": "bash scripts/uninstall-system.sh"
   },
   "dependencies": {
     "@geajs/core": "^1.3.0",
