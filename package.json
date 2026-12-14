@@ -1,0 +1,64 @@
+{
+  "name": "gea-itachionmac",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build:macos": "gea build --target macos",
+    "run:macos": "gea run --target macos",
+    "build:saver": "bash scripts/build-saver.sh",
+    "install:saver": "bash scripts/build-saver.sh --install"
+  },
+  "dependencies": {
+    "@geajs/core": "^1.3.0",
+    "@geastack/core": "^0.1.58",
+    "@geastack/cli": "^0.1.146",
+    "@geastack/apple": "^0.2.35"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "gea": {
+    "id": "itachionmac",
+    "name": "Itachionmac",
+    "entry": "src/index.tsx",
+    "nativeSources": [
+      "native/itachi_video.mm"
+    ],
+    "targets": {
+      "web": false,
+      "esp32": false,
+      "rp2350": false,
+      "geaos": false,
+      "macos": {
+        "frameworks": [
+          "AVFoundation",
+          "CoreMedia",
+          "QuartzCore",
+          "AppKit"
+        ],
+        "nativeResources": {
+          "media": "assets"
+        },
+        "window": {
+          "title": "Itachi — Mangekyou Sharingan",
+          "width": 1280,
+          "height": 720,
+          "fullscreen": true,
+          "fullSizeContentView": true,
+          "titleBarTransparent": true,
+          "titleVisibility": "hidden",
+          "appearance": "dark",
+          "vsync": true
+        }
+      },
+      "ios": false,
+      "tvos": false,
+      "watchos": false,
+      "android": false,
+      "windows": false
+    }
+  },
+  "license": "MIT"
+}
