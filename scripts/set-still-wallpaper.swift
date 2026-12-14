@@ -24,10 +24,10 @@ generator.requestedTimeToleranceAfter = .positiveInfinity
 let preferredTime = CMTime(seconds: 1.0, preferredTimescale: 600)
 let cgImage: CGImage
 do {
-    cgImage = try generator.copyCGImage(at: preferredTime, actualTime: nil)
+    cgImage = try await generator.image(at: preferredTime).image
 } catch {
     do {
-        cgImage = try generator.copyCGImage(at: .zero, actualTime: nil)
+        cgImage = try await generator.image(at: .zero).image
     } catch {
         fputs("Error: Failed to extract frame from \(videoURL.path): \(error)\n", stderr)
         exit(1)
