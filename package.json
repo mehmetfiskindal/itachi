@@ -1,5 +1,5 @@
 {
-  "name": "gea-itachionmac",
+  "name": "itachi-screen-saver",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -24,8 +24,8 @@
     "typescript": "^5.9.3"
   },
   "gea": {
-    "id": "itachionmac",
-    "name": "Itachionmac",
+    "id": "itachi-screen-saver",
+    "name": "Itachi Screen Saver",
     "entry": "src/index.tsx",
     "nativeSources": [
       "native/itachi_video.mm"
