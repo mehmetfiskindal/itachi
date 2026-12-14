@@ -98,6 +98,10 @@ NSURL *findBundledVideoURL() {
 
   NSString *mediaDir = [resourcePath stringByAppendingPathComponent:@"media"];
   NSFileManager *fm = [NSFileManager defaultManager];
+  NSString *preferred = [mediaDir stringByAppendingPathComponent:@"video.mp4"];
+  if ([fm fileExistsAtPath:preferred]) {
+    return [NSURL fileURLWithPath:preferred];
+  }
   NSArray<NSString *> *entries = [fm contentsOfDirectoryAtPath:mediaDir error:nil];
   NSArray<NSString *> *sorted = [entries sortedArrayUsingSelector:@selector(localizedStandardCompare:)];
 

@@ -70,6 +70,10 @@ final class WallpaperController: NSObject, NSApplicationDelegate {
     private func findVideoURL() -> URL? {
         guard let resourceURL = Bundle.main.resourceURL else { return nil }
         let mediaDir = resourceURL.appendingPathComponent("media", isDirectory: true)
+        let preferred = mediaDir.appendingPathComponent("video.mp4")
+        if FileManager.default.fileExists(atPath: preferred.path) {
+            return preferred
+        }
         guard let items = try? FileManager.default.contentsOfDirectory(
             at: mediaDir,
             includingPropertiesForKeys: nil,

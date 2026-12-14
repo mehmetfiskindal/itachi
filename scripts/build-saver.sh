@@ -13,18 +13,12 @@ mkdir -p "$MACOS_DIR" "$RES_MEDIA_DIR"
 
 cp "$ROOT_DIR/saver/Info.plist" "$BUNDLE_DIR/Contents/Info.plist"
 
-shopt -s nullglob
-VIDEO_FOUND=0
-for f in "$ROOT_DIR"/assets/*.mp4 "$ROOT_DIR"/assets/*.mov "$ROOT_DIR"/assets/*.m4v; do
-  cp "$f" "$RES_MEDIA_DIR/"
-  VIDEO_FOUND=1
-done
-shopt -u nullglob
-
-if [[ "$VIDEO_FOUND" -eq 0 ]]; then
-  echo "Error: No .mp4/.mov/.m4v file found in $ROOT_DIR/assets" >&2
+VIDEO_SRC="$ROOT_DIR/assets/video.mp4"
+if [[ ! -f "$VIDEO_SRC" ]]; then
+  echo "Error: $VIDEO_SRC not found" >&2
   exit 1
 fi
+cp "$VIDEO_SRC" "$RES_MEDIA_DIR/video.mp4"
 
 SDK_PATH="$(xcrun --sdk macosx --show-sdk-path)"
 xcrun swiftc \
