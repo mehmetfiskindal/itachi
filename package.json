@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "tsc --noEmit",
+    "check": "tsc --noEmit && tsc -p manager",
     "check:linux": "bash scripts/linux/check-linux.sh",
-    "build:macos": "gea build --target macos",
-    "run:macos": "gea run --target macos",
+    "build:macos": "node scripts/assets.mjs prepare --target desktop && gea build --target macos",
+    "run:macos": "node scripts/assets.mjs prepare --target desktop && gea run --target macos",
     "run:linux": "bash linux/live-app.sh",
     "build:saver": "bash scripts/build-saver.sh",
     "install:saver": "bash scripts/build-saver.sh --install",
@@ -18,7 +18,13 @@
     "install:system": "bash scripts/install-system.sh",
     "uninstall:system": "bash scripts/uninstall-system.sh",
     "install:system:linux": "bash scripts/linux/install-system.sh",
-    "uninstall:system:linux": "bash scripts/linux/uninstall-system.sh"
+    "uninstall:system:linux": "bash scripts/linux/uninstall-system.sh",
+    "build:sailfish": "bash scripts/linux/build-sailfish.sh",
+    "prepare:sailfish": "bash scripts/linux/build-sailfish.sh --prepare",
+    "assets": "node scripts/assets.mjs",
+    "test:assets": "node --test scripts/assets.test.mjs",
+    "assets:ui": "node scripts/assets-ui.mjs",
+    "install:sailfish": "bash scripts/linux/install-sailfish.sh"
   },
   "dependencies": {
     "@geajs/core": "^1.3.0",
@@ -27,8 +33,10 @@
     "@geastack/linux": "^0.1.13"
   },
   "devDependencies": {
+    "@geajs/vite-plugin": "1.5.0",
     "@geastack/cli": "^0.1.149",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vite": "8.4.2"
   },
   "gea": {
     "id": "live",
@@ -50,7 +58,7 @@
           "AppKit"
         ],
         "nativeResources": {
-          "media": "assets"
+          "media": "dist/managed/desktop"
         },
         "window": {
           "title": "Live",
@@ -69,6 +77,14 @@
       "watchos": false,
       "android": false,
       "windows": false
+    },
+    "icons": {
+      "512": "linux/sailfish/icon.png"
+    },
+    "sailfish": {
+      "organizationName": "com.fiskindal",
+      "applicationName": "live",
+      "devicePixelRatio": 2
     }
   },
   "license": "MIT"

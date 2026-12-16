@@ -31,29 +31,42 @@ LIVE_VIDEO=~/Videos/arkaplan.mp4 npm run install:system:linux
 LIVE_VIDEO=~/Movies/arkaplan.m4v npm run build:saver
 ```
 
-Öncelik sırası (`scripts/lib/resolve-video.sh`):
+## Cihaz profilleri
 
-1. `LIVE_VIDEO` (`.mp4`, `.mov`, `.m4v`)
-2. `assets/video.mp4`
-3. İkisi de yoksa script, sistemde bir şey değiştirmeden açıklayıcı bir hatayla durur.
+[assets/profiles.json](../assets/profiles.json) her profil için kaynak dosyalarını
+öncelik sırasıyla tanımlar. Dosya adları `assets/` klasörüne göredir. İlk bulunan
+dosya kullanılır. `LIVE_VIDEO` belirtilirse yalnızca o dosya denenir.
 
-`LIVE_VIDEO` şu komutlarda geçerlidir:
+| Profil | Sırasıyla denenen dosyalar | Çıktı |
+|---|---|---|
+| `desktop` | video.mp4 | Orijinal video |
+| `sailfish` | sailfish_21_9.mp4 → sailfish_fit.mp4 → video.mp4 | 360×840 |
+| `sailfish-fit` | sailfish_fit.mp4 | 360×840 |
+| `sailfish-16-9` | video.mp4 | 360×640 |
 
-| Komut | Platform |
-|---|---|
-| `npm run build:saver` / `install:saver` | macOS |
-| `npm run build:wallpaper` / `run:wallpaper` | macOS |
-| `npm run install:system` | macOS |
-| `npm run install:system:linux` | Linux |
+```sh
+npm run assets
+npm run assets -- resolve sailfish
+npm run assets -- prepare sailfish-fit
+LIVE_PROFILE=sailfish-fit npm run build:sailfish
+LIVE_VIDEO="/video/özel klip.mp4" npm run build:macos
+npm run test:assets
+```
 
-Şu komutlar videoyu **doğrudan `assets/` içinden** okur, `LIVE_VIDEO`'yu tanımaz:
+Profil seçimi derleme sırasında yapılır. Sailfish varsayılan olarak `sailfish`
+profilini kullanır. Diğer ekranlar için yeni bir profil eklerken `target` alanını
+`sailfish` olarak ayarla ve `sources`, `width`, `height`, `fps` alanlarını gir.
+FFmpeg görüntüyü merkezden kırpar ve sessiz GIF üretir. `sailfish-fit` önceden
+hazırlanmış fit dosyasını seçer. Tüm profiller aynı uygulama kimliğini kullanır.
+Yeni derleme aynı mimaride önceki RPM'in üzerine yazabilir.
 
-- `npm run build:macos` / `run:macos` (GeaStack HUD uygulaması `assets/` klasörünü
-  olduğu gibi paketler; `video.mp4`, yoksa ilk `.mp4/.mov/.m4v` dosyası kullanılır)
-- `npm run run:linux`, `run:saver:linux`, `run:wallpaper:linux` (repodan çalıştırma;
-  `assets/video.mp4` adı gerekir — ya da `LIVE_DATA_DIR` ile kurulu veri klasörünü göster)
-
-Bu yüzden en sorunsuz yol: videoyu **`assets/video.mp4`** olarak koymak.
+`prepare` çıktıları `dist/managed/<profil>/` altında tutulur. macOS uygulaması
+için npm komutları sadece seçilen videoyu `dist/managed/desktop/` dizinine
+hazırlar. Doğrudan Gea CLI kullanacaksan önce `npm run assets -- prepare desktop`
+çalıştır. macOS ekran koruyucu, duvar kâğıdı, Ubuntu kurulumu ve repodan
+çalıştırılan Linux betikleri de masaüstü profilini kullanır. Linux'ta
+`LIVE_DATA_DIR` ile kurulu bir dizin seçildiğinde oradaki video önceliklidir.
+Kurulu Linux başlatıcıları Node.js gerektirmez.
 
 ## Videoyu değiştirmek
 

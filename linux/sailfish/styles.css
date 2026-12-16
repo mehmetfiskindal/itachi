@@ -1,0 +1,7 @@
+
+.hud {
+  position: absolute;
+  left: 24px;
+  bottom: 36px;
+  z-index: 2;
+}

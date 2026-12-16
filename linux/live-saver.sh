@@ -7,7 +7,8 @@ DEFAULT_DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/live"
 resolve_data_dir() {
   if [[ -n "${LIVE_DATA_DIR:-}" && -d "$LIVE_DATA_DIR" ]]; then
     printf '%s\n' "$LIVE_DATA_DIR"
-  elif [[ -f "$SCRIPT_DIR/../assets/video.mp4" && -f "$SCRIPT_DIR/saver.lua" ]]; then
+  elif [[ ( -n "${LIVE_VIDEO:-}" || -n "${LIVE_PROFILE:-}" || -f "$SCRIPT_DIR/../assets/video.mp4" || ! -f "$DEFAULT_DATA_DIR/video.mp4" ) &&
+          -f "$SCRIPT_DIR/../scripts/assets.mjs" && -f "$SCRIPT_DIR/saver.lua" ]]; then
     printf '%s\n' "$SCRIPT_DIR"
   else
     printf '%s\n' "$DEFAULT_DATA_DIR"
@@ -18,8 +19,8 @@ DATA_DIR="$(resolve_data_dir)"
 
 if [[ -f "$DATA_DIR/video.mp4" ]]; then
   VIDEO_PATH="$DATA_DIR/video.mp4"
-elif [[ -f "$DATA_DIR/../assets/video.mp4" ]]; then
-  VIDEO_PATH="$DATA_DIR/../assets/video.mp4"
+elif [[ -f "$SCRIPT_DIR/../scripts/assets.mjs" ]]; then
+  VIDEO_PATH="$(node "$SCRIPT_DIR/../scripts/assets.mjs" resolve --target desktop)"
 else
   echo "Error: video.mp4 not found in $DATA_DIR or repo assets/." >&2
   exit 1
@@ -71,4 +72,5 @@ else
   MPV_ARGS+=(--fs --script="$SAVER_SCRIPT")
 fi
 
-exec mpv "${MPV_ARGS[@]}" "${EXTRA_ARGS[@]}" "$VIDEO_PATH"
+if (( ${#EXTRA_ARGS[@]} )); then MPV_ARGS+=("${EXTRA_ARGS[@]}"); fi
+exec mpv "${MPV_ARGS[@]}" "$VIDEO_PATH"

@@ -1,4 +1,5 @@
 import { ReactiveComponent, mount } from '@geastack/core'
+import { background } from './background'
 import './styles.css'
 
 function pad2(n: number): string {
@@ -13,6 +14,11 @@ function formatClock(): string {
 export class App extends ReactiveComponent {
   clock = formatClock()
   hudVisible = true
+  playing = true
+
+  togglePlayback() {
+    this.playing = !this.playing
+  }
   private timerId: number = 0
 
   created() {
@@ -34,12 +40,20 @@ export class App extends ReactiveComponent {
 
   template() {
     return (
-      <div class="stage" click={this.toggleHud}>
+      <div class="stage">
+        {background ? (
+          <img class="background" src={background} fit="cover" playing={this.playing} loop="infinite" />
+        ) : null}
+        <div class="touch" click={() => this.toggleHud()} />
         {this.hudVisible ? (
           <div class="hud">
             <span class="eyebrow">LIVE WALLPAPER</span>
             <span class="clock">{this.clock}</span>
-            <span class="hint">ESC çıkış · M ses · SPACE duraklat · F tam ekran · tıkla HUD gizle</span>
+            {background ? (
+              <span class="control" click={() => this.togglePlayback()}>{this.playing ? 'Duraklat' : 'Oynat'}</span>
+            ) : (
+              <span class="hint">ESC çıkış · M ses · SPACE duraklat · F tam ekran · tıkla HUD gizle</span>
+            )}
           </div>
         ) : null}
       </div>

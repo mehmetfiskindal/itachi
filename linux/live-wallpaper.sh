@@ -10,8 +10,9 @@ PID_FILE="$RUNTIME_DIR/live-wallpaper.pids"
 resolve_video_path() {
   if [[ -n "${LIVE_DATA_DIR:-}" && -f "$LIVE_DATA_DIR/video.mp4" ]]; then
     printf '%s\n' "$LIVE_DATA_DIR/video.mp4"
-  elif [[ -f "$SCRIPT_DIR/../assets/video.mp4" ]]; then
-    printf '%s\n' "$SCRIPT_DIR/../assets/video.mp4"
+  elif [[ ( -n "${LIVE_VIDEO:-}" || -n "${LIVE_PROFILE:-}" || -f "$SCRIPT_DIR/../assets/video.mp4" || ! -f "$DEFAULT_DATA_DIR/video.mp4" ) &&
+          -f "$SCRIPT_DIR/../scripts/assets.mjs" ]]; then
+    node "$SCRIPT_DIR/../scripts/assets.mjs" resolve --target desktop
   elif [[ -f "$DEFAULT_DATA_DIR/video.mp4" ]]; then
     printf '%s\n' "$DEFAULT_DATA_DIR/video.mp4"
   else

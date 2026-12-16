@@ -10,11 +10,13 @@ SCRIPTS=(
   "$ROOT_DIR/scripts/linux/set-still-wallpaper.sh"
   "$ROOT_DIR/scripts/linux/install-system.sh"
   "$ROOT_DIR/scripts/linux/uninstall-system.sh"
+  "$ROOT_DIR/scripts/linux/build-sailfish.sh"
+  "$ROOT_DIR/scripts/linux/sailfish-podman.sh"
   "$ROOT_DIR/scripts/linux/check-linux.sh"
 )
 
 ASSETS=(
-  "$ROOT_DIR/assets/video.mp4"
+  "$(node "$ROOT_DIR/scripts/assets.mjs" resolve --target desktop)"
   "$ROOT_DIR/linux/hud.lua"
   "$ROOT_DIR/linux/saver.lua"
   "$ROOT_DIR/linux/input.conf"

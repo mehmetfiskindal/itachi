@@ -1,0 +1,38 @@
+{
+  "desktop": {
+    "target": "desktop",
+    "sources": [
+      "video.mp4"
+    ]
+  },
+  "sailfish": {
+    "target": "sailfish",
+    "sources": [
+      "sailfish_21_9.mp4",
+      "sailfish_fit.mp4",
+      "video.mp4"
+    ],
+    "width": 360,
+    "height": 840,
+    "fps": 12
+  },
+  "sailfish-fit": {
+    "target": "sailfish",
+    "sources": [
+      "sailfish_21_9.mp4",
+      "sailfish_fit.mp4"
+    ],
+    "width": 360,
+    "height": 840,
+    "fps": 12
+  },
+  "sailfish-16-9": {
+    "target": "sailfish",
+    "sources": [
+      "video.mp4"
+    ],
+    "width": 360,
+    "height": 640,
+    "fps": 12
+  }
+}
