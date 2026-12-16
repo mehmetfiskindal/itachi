@@ -20,17 +20,22 @@ if ([string]::IsNullOrWhiteSpace($VideoPath)) {
     $VideoSrc = & (Join-Path $PSScriptRoot 'resolve-video.ps1') -RootDir $RootDir -VideoOverride $VideoPath
 }
 
-Write-Host "==> Building Windows targets..."
-& (Join-Path $PSScriptRoot 'build-windows.ps1') -Target all
-
 Write-Host "==> Stopping existing LiveWallpaper instances..."
 $installedWallpaperExe = Join-Path $InstallDir 'LiveWallpaper.exe'
-if (Test-Path -LiteralPath $installedWallpaperExe -PathType Leaf) {
-    & $installedWallpaperExe 'stop' 2>$null | Out-Null
-    Start-Sleep -Milliseconds 350
+$distWallpaperExe = Join-Path $BuildDir 'LiveWallpaper.exe'
+foreach ($wpExe in @($installedWallpaperExe, $distWallpaperExe)) {
+    if (Test-Path -LiteralPath $wpExe -PathType Leaf) {
+        & $wpExe 'stop' 2>$null | Out-Null
+        Start-Sleep -Milliseconds 300
+    }
 }
-Get-Process -Name 'LiveWallpaper' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+foreach ($procName in @('LiveWallpaper', 'LiveApp', 'Live', 'LiveSetup')) {
+    Get-Process -Name $procName -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+}
 Start-Sleep -Milliseconds 250
+
+Write-Host "==> Building Windows targets..."
+& (Join-Path $PSScriptRoot 'build-windows.ps1') -Target all
 
 Write-Host "==> Installing binaries and media to $InstallDir..."
 New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null

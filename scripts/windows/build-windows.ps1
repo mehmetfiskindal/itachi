@@ -101,6 +101,26 @@ $cmakeTargets = switch ($Target) {
     'setup'     { @('LiveSetup') }
 }
 
+# Release any file locks held by binaries currently running from $OutDir before linking.
+$outDirFull = [System.IO.Path]::GetFullPath($OutDir).TrimEnd('\')
+$outWallpaperExe = Join-Path $outDirFull 'LiveWallpaper.exe'
+$lockedWallpaper = Get-Process -Name 'LiveWallpaper' -ErrorAction SilentlyContinue | Where-Object {
+    $_.Path -and [string]::Equals([System.IO.Path]::GetFullPath($_.Path), $outWallpaperExe, [System.StringComparison]::OrdinalIgnoreCase)
+}
+if ($lockedWallpaper) {
+    if (Test-Path -LiteralPath $outWallpaperExe -PathType Leaf) {
+        & $outWallpaperExe 'stop' 2>$null | Out-Null
+        Start-Sleep -Milliseconds 350
+    }
+    $lockedWallpaper | Stop-Process -Force -ErrorAction SilentlyContinue
+    Start-Sleep -Milliseconds 200
+}
+foreach ($procName in @('LiveApp', 'Live', 'LiveSetup', 'LiveStill')) {
+    Get-Process -Name $procName -ErrorAction SilentlyContinue | Where-Object {
+        $_.Path -and [System.IO.Path]::GetFullPath($_.Path).StartsWith($outDirFull + '\', [System.StringComparison]::OrdinalIgnoreCase)
+    } | Stop-Process -Force -ErrorAction SilentlyContinue
+}
+
 $buildArgs = New-Object System.Collections.Generic.List[string]
 $buildArgs.Add('--build')
 $buildArgs.Add($BuildDir)
