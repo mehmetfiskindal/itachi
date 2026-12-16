@@ -64,7 +64,13 @@ function main([action = 'list', name, target]) {
   console.log(prepare(asset, dest))
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+const isDirectRun = process.argv[1] && (
+  process.platform === 'win32'
+    ? resolve(process.argv[1]).toLowerCase() === fileURLToPath(import.meta.url).toLowerCase()
+    : resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+)
+
+if (isDirectRun) {
   try { main(process.argv.slice(2)) } catch (error) {
     console.error(error.message)
     process.exitCode = 1

@@ -152,7 +152,7 @@ const server = createServer(async (req, res) => {
     }
     const output = prepare({ ...profile, source: join(assets, source) }, join(root, 'dist/managed', id))
     outputs.set(id, output)
-    return json({ path: output.slice(root.length), bytes: statSync(output).size })
+    return json({ path: output.slice(root.length).replace(/\\/g, '/'), bytes: statSync(output).size })
   } catch (e) {
     res.writeHead(400, { 'Content-Type': 'application/json' }).end(JSON.stringify({
       error: e.code === 'EEXIST' ? 'Bu adla bir video zaten var.' : e.code ? 'Dosya işlenemedi. Terminali kontrol edin.' : e.message

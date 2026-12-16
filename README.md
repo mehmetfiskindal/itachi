@@ -1,6 +1,6 @@
 # Live — Screen Saver & Wallpaper
 
-Animated video screen saver, HUD app, and live wallpaper for **macOS** and **Ubuntu Linux (GNOME Wayland & Xorg)**. A standalone GeaStack clock is also available for **Sailfish OS**.
+Animated video screen saver, HUD app, and live wallpaper for **macOS**, **Windows 10/11**, and **Ubuntu Linux (GNOME Wayland & Xorg)**. A standalone GeaStack clock is also available for **Sailfish OS**.
 
 ## Video (gerekli)
 
@@ -36,6 +36,109 @@ npm run install:system
 
 # Uninstall
 npm run uninstall:system
+```
+
+## Windows 10 / 11
+
+### 1. GeaStack + `geatsc` (TypeScript → Yerel Win32 HUD Uygulaması)
+
+macOS ve Sailfish ile aynı `src/index.tsx` + `src/styles.css` TypeScript uygulaması `@geastack/windows` ve `geatsc` ile yerel Windows `.exe` olarak derlenir; arka plandaki donanım hızlandırmalı Media Foundation videosu `native/live_video_win32.cpp` (`gea_win32_host_extension`) tarafından çizilir.
+
+**Gereksinim:** Node.js 22+, LLVM (`clang-cl`, `lld-link`) ve MSVC başlıkları / Windows SDK (`Visual Studio Build Tools` — *Desktop development with C++* + *C++ Clang tools for Windows*):
+
+```bat
+npm install
+npm run build:windows
+npm run run:windows
+```
+
+*(PowerShell ExecutionPolicy nedeniyle `npm` engellenirse CMD/Git Bash'te `npm.cmd run build:windows` veya `npx.cmd gea build --target windows` kullan.)*
+
+### 2. Canlı Duvar Kağıdı, Kilit Ekranı & Ekran Koruyucu (`windows/` — C++20)
+
+Canlı masaüstü duvar kağıdı (`LiveWallpaper.exe`), Windows Kilit Ekranı + sabit yedek duvar kağıdı (`LiveStill.exe`), yerel ekran koruyucu (`Live.scr`) ve PowerShell gerektirmeyen kurulum aracı (`LiveSetup.exe`) **C++20 (Win32 + Media Foundation `IMFMediaEngine` + Direct3D 11 + Direct2D/DirectWrite + WIC)** ile derlenir (`dist/windows/`). Node.js, .NET, `wmp.dll`, `mpv` veya `ffmpeg` gerektirmez; çıktı ikilileri statik çalışma zamanıyla bağımsız çalışır.
+
+### Ön koşullar (`windows/` yerel araçlarını derlemek için)
+
+CMake ve bir C++20 derleyicisi (WinLibs MinGW-w64 veya Visual Studio Build Tools):
+
+```powershell
+winget install BrechtSanders.WinLibs.POSIX.UCRT
+```
+
+### PowerShell olmadan doğrudan kurulum ve çalıştırma (CMD / Git Bash / Çift tıkla)
+
+Derleme sonrasında PowerShell gerekmeden doğrudan `dist/windows/` içindeki yerel ikililer kullanılabilir:
+
+```bat
+:: Tam kullanıcı kurulumu (canlı duvar kağıdı + kilit ekranı + yedek duvar kağıdı + ekran koruyucu + otomatik başlatma)
+dist\windows\LiveSetup.exe install
+
+:: Kaldırma
+dist\windows\LiveSetup.exe uninstall
+
+:: Doğrudan çalıştırma
+dist\windows\LiveApp.exe
+dist\windows\LiveWallpaper.exe
+dist\windows\Live.scr /s
+```
+
+*(Dosya Gezgini'nde `dist\windows\LiveSetup.exe` dosyasına çift tıklayarak da görsel kurulum/kaldırma yapabilirsin.)*
+
+### Doğrudan PowerShell ile (Node.js olmadan)
+
+```powershell
+# Ortam ve derleme kontrolü
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\windows\check-windows.ps1
+
+# Tüm Windows hedeflerini derle (LiveApp.exe, LiveWallpaper.exe, Live.scr, LiveStill.exe)
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\windows\build-windows.ps1 -Target all
+
+# Bağımsız HUD uygulaması
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\windows\build-windows.ps1 -Target app -Run
+
+# Ekran koruyucu (tam ekran test)
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\windows\build-windows.ps1 -Target saver -Run
+
+# Canlı duvar kağıdı
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\windows\build-windows.ps1 -Target wallpaper -Run
+
+# Kullanıcı düzeyinde tam kurulum (yönetici yetkisi gerekmez)
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\windows\install-system.ps1
+
+# Kaldırma
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\windows\uninstall-system.ps1
+```
+
+### `npm` komutları (Node.js kuruluysa)
+
+```powershell
+npm run check:windows
+npm run build:windows
+npm run run:windows
+npm run run:saver:windows
+npm run run:wallpaper:windows
+npm run install:system:windows
+npm run uninstall:system:windows
+```
+
+### Kurulan bileşenler (`%LOCALAPPDATA%\Live\`)
+
+- `LiveApp.exe` — Bağımsız HUD uygulaması (`ESC`/`Q` çıkış, `M` ses, `SPACE` duraklat, `F` tam ekran, sol tık HUD gizle)
+- `LiveWallpaper.exe` — Masaüstü simgelerinin arkasında çalışan çoklu monitör canlı duvar kağıdı (**Windows 11 24H2+ Raised Desktop** ve klasik `WorkerW` uyumlu), sistem tepsisi menüsü, kilit/uyku modunda otomatik duraklatma ve Explorer yeniden başlatma kurtarması
+- `Live.scr` — Yerel Windows ekran koruyucusu (`/s` çoklu monitör tam ekran, `/p <HWND>` ayar önizlemesi, `/c` ayar bilgisi)
+- `wallpaper-still.png` — Videodan otomatik çıkarılan sabit yedek duvar kağıdı **ve Windows kilit ekranı görseli** (`Windows.System.UserProfile.LockScreen`)
+- `LiveSetup.exe` — PowerShell gerektirmeyen yerel kurulum/kaldırma aracı
+- Başlat Menüsü kısayolları (`Live`, `Live Wallpaper`) ve girişte otomatik başlatma (`HKCU\...\Run\LiveWallpaper`)
+
+### Canlı Duvar Kağıdı Kontrolü (IPC)
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\windows\live-wallpaper.ps1 status
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\windows\live-wallpaper.ps1 toggle-pause
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\windows\live-wallpaper.ps1 toggle-mute
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\windows\live-wallpaper.ps1 refresh
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\windows\live-wallpaper.ps1 stop
 ```
 
 ## Ubuntu / Linux (GNOME)

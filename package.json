@@ -6,17 +6,29 @@
   "scripts": {
     "check": "tsc --noEmit && tsc -p manager",
     "check:linux": "bash scripts/linux/check-linux.sh",
+    "check:windows": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/windows/check-windows.ps1",
     "build:macos": "node scripts/assets.mjs prepare --target desktop && gea build --target macos",
     "run:macos": "node scripts/assets.mjs prepare --target desktop && gea run --target macos",
+    "build:windows": "node scripts/assets.mjs prepare --target desktop && gea build --target windows",
+    "run:windows": "node scripts/assets.mjs prepare --target desktop && gea run --target windows",
+    "build:windows:native": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/windows/build-windows.ps1 -Target all",
+    "run:windows:native": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/windows/build-windows.ps1 -Target app -Run",
     "run:linux": "bash linux/live-app.sh",
     "build:saver": "bash scripts/build-saver.sh",
     "install:saver": "bash scripts/build-saver.sh --install",
+    "build:saver:windows": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/windows/build-windows.ps1 -Target saver",
+    "run:saver:windows": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/windows/build-windows.ps1 -Target saver -Run",
+    "install:saver:windows": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/windows/build-windows.ps1 -Target saver -InstallSaver",
     "run:saver:linux": "bash linux/live-saver.sh",
     "build:wallpaper": "bash scripts/build-wallpaper.sh",
     "run:wallpaper": "bash scripts/build-wallpaper.sh --run",
+    "build:wallpaper:windows": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/windows/build-windows.ps1 -Target wallpaper",
+    "run:wallpaper:windows": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/windows/build-windows.ps1 -Target wallpaper -Run",
     "run:wallpaper:linux": "bash linux/live-wallpaper.sh",
     "install:system": "bash scripts/install-system.sh",
     "uninstall:system": "bash scripts/uninstall-system.sh",
+    "install:system:windows": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/windows/install-system.ps1",
+    "uninstall:system:windows": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/windows/uninstall-system.ps1",
     "install:system:linux": "bash scripts/linux/install-system.sh",
     "uninstall:system:linux": "bash scripts/linux/uninstall-system.sh",
     "build:sailfish": "bash scripts/linux/build-sailfish.sh",
@@ -30,7 +42,8 @@
     "@geajs/core": "^1.3.0",
     "@geastack/apple": "^0.2.35",
     "@geastack/core": "^0.1.58",
-    "@geastack/linux": "^0.1.13"
+    "@geastack/linux": "^0.1.13",
+    "@geastack/windows": "^0.1.17"
   },
   "devDependencies": {
     "@geajs/vite-plugin": "1.5.0",
@@ -76,7 +89,32 @@
       "tvos": false,
       "watchos": false,
       "android": false,
-      "windows": false
+      "windows": {
+        "nativeSources": [
+          "native/live_video_win32.cpp"
+        ],
+        "nativeSystemLibraries": [
+          "d3d11",
+          "dxgi",
+          "mfplat",
+          "mf",
+          "mfuuid",
+          "ole32",
+          "oleaut32",
+          "dwmapi"
+        ],
+        "nativeResources": {
+          "media": "dist/managed/desktop"
+        },
+        "prebuild": "node scripts/assets.mjs prepare --target desktop",
+        "window": {
+          "title": "Live",
+          "width": 1280,
+          "height": 720,
+          "appearance": "dark",
+          "background": "#010203"
+        }
+      }
     },
     "icons": {
       "512": "linux/sailfish/icon.png"

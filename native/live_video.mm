@@ -1,3 +1,5 @@
+#ifdef __APPLE__
+
 #import <AppKit/AppKit.h>
 #import <AVFoundation/AVFoundation.h>
 #import <CoreMedia/CoreMedia.h>
@@ -166,3 +168,5 @@ struct LiveVideoShellRegistrar {
 static LiveVideoShellRegistrar gLiveVideoShellRegistrar;
 
 }  // namespace
+
+#endif  // __APPLE__

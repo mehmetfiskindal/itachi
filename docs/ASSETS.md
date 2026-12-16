@@ -16,6 +16,7 @@ cp ~/Downloads/benim-videom.mp4 assets/video.mp4
 
 # 2. Platformuna göre derle / kur
 npm run install:system          # macOS
+npm run install:system:windows  # Windows 10/11 (veya scripts\windows\install-system.ps1)
 npm run install:system:linux    # Ubuntu / GNOME
 ```
 
@@ -29,6 +30,13 @@ Dosyayı `assets/` içine kopyalamak istemiyorsan yolunu ortam değişkeniyle ve
 LIVE_VIDEO=~/Movies/arkaplan.mov npm run install:system
 LIVE_VIDEO=~/Videos/arkaplan.mp4 npm run install:system:linux
 LIVE_VIDEO=~/Movies/arkaplan.m4v npm run build:saver
+```
+
+Windows PowerShell'de:
+
+```powershell
+$env:LIVE_VIDEO = "C:\Users\ad\Videos\arkaplan.mp4"
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\windows\install-system.ps1
 ```
 
 ## Cihaz profilleri
